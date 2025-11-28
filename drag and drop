@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop Courses</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+        }
+
+        .course {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            cursor: grab;
+            font-size: 18px;
+        }
+
+        .course:hover {
+            background: #e5ffe5;
+        }
+    </style>
+</head>
+<body>
+
+<header>Courses</header>
+
+<div class="container" id="courseList">
+    <div class="course" draggable="true">Web Development</div>
+    <div class="course" draggable="true">Data Structures</div>
+    <div class="course" draggable="true">Python Basics</div>
+    <div class="course" draggable="true">Machine Learning</div>
+    <div class="course" draggable="true">Database Management</div>
+</div>
+
+<script>
+    const courses = document.querySelectorAll(".course");
+    const list = document.getElementById("courseList");
+
+    let draggedItem = null;
+
+    courses.forEach(course => {
+        course.addEventListener("dragstart", () => {
+            draggedItem = course;
+            setTimeout(() => course.style.display = "none", 0);
+        });
+
+        course.addEventListener("dragend", () => {
+            draggedItem.style.display = "block";
+            draggedItem = null;
+        });
+
+        course.addEventListener("dragover", e => e.preventDefault());
+
+        course.addEventListener("drop", function() {
+            if (draggedItem !== this) {
+                list.insertBefore(draggedItem, this);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
